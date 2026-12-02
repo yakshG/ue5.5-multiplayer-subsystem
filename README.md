@@ -13,6 +13,7 @@ Requirements
 + Unreal Engine 5.5
 + Online Subsystem Steam plugin
 + Steam Sockets plugin
++ Replace ```MULTIPLAYERCOOP_API``` with your module's API macro.
 
 ### DefaultEngine.ini
 ```ini
@@ -66,7 +67,7 @@ The subsystem can be accessed from any Blueprint or C++ class.
 3. On success, the subsystem starts the session and automatically travels to the game map with `?listen` parameter.
 
 **Joining (LAN)**
-1. Call `FindSession` with the host's server name
+1. Call `FindSession` with the host's server name.
 2. Bind to the `SessionJoinDel` delegate.
 3. On success, the client travels to the host's resolved connection string.
 

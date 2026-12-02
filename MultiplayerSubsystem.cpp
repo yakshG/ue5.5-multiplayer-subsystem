@@ -150,11 +150,11 @@ void UMultiplayerSubsystem::OnSessionStart(FName SessionName, bool WasSuccessful
 {
 	if (!WasSuccessful)
 	{
-		UE_LOG(LogTemp, Error, TEXT("[MultiplayerSubystem] Session start failed for '%s'."), *SessionName.ToString());
+		UE_LOG(LogTemp, Error, TEXT("[MultiplayerSubsystem] Session start failed for '%s'."), *SessionName.ToString());
 		return;
 	}
 
-	UE_LOG(LogTemp, Log, TEXT("[MultiplayerSubystem] Session '%s' started."), *SessionName.ToString());
+	UE_LOG(LogTemp, Log, TEXT("[MultiplayerSubsystem] Session '%s' started."), *SessionName.ToString());
 
 	if (IsLAN)
 	{
@@ -167,14 +167,14 @@ void UMultiplayerSubsystem::FindSession(FString ServerName)
 {
 	if (ServerName.IsEmpty())
 	{
-		UE_LOG(LogTemp, Warning, TEXT("[MultiplayerSubystem] FindSession: server name cannot be empty."));
+		UE_LOG(LogTemp, Warning, TEXT("[MultiplayerSubsystem] FindSession: server name cannot be empty."));
 		SessionJoinDel.Broadcast(false);
 		return;
 	}
 
 	if (!SessionInterface.IsValid())
 	{
-		UE_LOG(LogTemp, Error, TEXT("[MultiplayerSubystem] FindSession: session interface invalid."));
+		UE_LOG(LogTemp, Error, TEXT("[MultiplayerSubsystem] FindSession: session interface invalid."));
 		return;
 	}
 
@@ -186,7 +186,7 @@ void UMultiplayerSubsystem::FindSession(FString ServerName)
 
 	ServerToJoin = ServerName;
 
-	UE_LOG(LogTemp, Log, TEXT("[MultiplayerSubystem] Searching for session '%s' (%s)..."), *ServerName, IsLAN ? TEXT("LAN") : TEXT("Steam"));
+	UE_LOG(LogTemp, Log, TEXT("[MultiplayerSubsystem] Searching for session '%s' (%s)..."), *ServerName, IsLAN ? TEXT("LAN") : TEXT("Steam"));
 	SessionInterface->FindSessions(0, SessionSearch.ToSharedRef());
 }
 
@@ -194,19 +194,19 @@ void UMultiplayerSubsystem::OnSessionFound(bool WasSuccessful)
 {
 	if (!WasSuccessful) 
 	{
-		UE_LOG(LogTemp, Warning, TEXT("[MultiplayerSubystem] FindSessions failed."));
+		UE_LOG(LogTemp, Warning, TEXT("[MultiplayerSubsystem] FindSessions failed."));
 		SessionJoinDel.Broadcast(false);
 		return;
 	}
 
 	if (!SessionSearch.IsValid() || !SessionInterface.IsValid() || ServerToJoin.IsEmpty())
 	{
-		UE_LOG(LogTemp, Error, TEXT("[MultiplayerSubystem] OnSessionFound: invalid state (search, interface, or server name)."));
+		UE_LOG(LogTemp, Error, TEXT("[MultiplayerSubsystem] OnSessionFound: invalid state (search, interface, or server name)."));
 		SessionJoinDel.Broadcast(false);
 		return;
 	}
 
-	UE_LOG(LogTemp, Log, TEXT("[MultiplayerSubystem] Found %d sessions(s). Searching for '%s'..."), SessionSearch->SearchResults.Num(), *ServerToJoin);
+	UE_LOG(LogTemp, Log, TEXT("[MultiplayerSubsystem] Found %d sessions(s). Searching for '%s'..."), SessionSearch->SearchResults.Num(), *ServerToJoin);
 
 	for (int32 i = 0; i < SessionSearch->SearchResults.Num(); i++)
 	{
@@ -229,7 +229,7 @@ void UMultiplayerSubsystem::OnSessionFound(bool WasSuccessful)
 
 	if (!TargetSession)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("[MultiplayerSubystem] No session found with name '%s'."), *ServerToJoin);
+		UE_LOG(LogTemp, Warning, TEXT("[MultiplayerSubsystem] No session found with name '%s'."), *ServerToJoin);
 		SessionJoinDel.Broadcast(false);
 		return;
 	}
