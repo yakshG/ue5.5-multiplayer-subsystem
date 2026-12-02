@@ -206,7 +206,7 @@ void UMultiplayerSubsystem::OnSessionFound(bool WasSuccessful)
 		return;
 	}
 
-	UE_LOG(LogTemp, Log, TEXT("[MultiplayerSubsystem] Found %d sessions(s). Searching for '%s'..."), SessionSearch->SearchResults.Num(), *ServerToJoin);
+	UE_LOG(LogTemp, Log, TEXT("[MultiplayerSubsystem] Found %d session(s). Searching for '%s'..."), SessionSearch->SearchResults.Num(), *ServerToJoin);
 
 	for (int32 i = 0; i < SessionSearch->SearchResults.Num(); i++)
 	{
